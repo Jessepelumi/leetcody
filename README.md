@@ -1,1 +1,0 @@
-A collection of my LeetCode problem solutions written in Python, focused on data structures and algorithms practice.
