@@ -20,3 +20,31 @@ Example 3:
 Input: length = 5, updates = [[1,3,5]]
 Output: [0,5,5,5,0]
 """
+
+"""
+Solution:
+
+length = 5
+arr = [0, 0, 0, 0, 0]
+update1 -> arr = [0, 2, 2, 2, 0]
+update2 -> arr = [0, 2, 5, 5, 3]
+update3 -> arr = [-2, 0, 3, 5, 3] -> final arr state
+
+1. create a zero-filled array of the given length
+2. loop through updates to extract the indexes and increment
+3. loop through the array at the specified indexes and apply the increment
+4. return the final array at the end of updates loop
+"""
+
+def updateArray(length: int, updates: list[list[int]]) -> list:
+    arr = [0] * length
+
+    for x in updates:
+        start_index, end_index, update = x
+
+        for i in range(start_index, end_index + 1):
+            arr[i] += update
+
+    return arr
+
+# Time complexity: O(mn)
