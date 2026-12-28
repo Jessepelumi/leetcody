@@ -66,6 +66,8 @@ update2: [2,4,3] -> [0, 2, 3, 0, -2, -3]
 update3: [0,2,-2] -> [-2, 2, 3, 2, -2, -3]
 prefix sum = [-2, 0, 3, 5, 3, 0]
 arr = prefix[:5] -> [-2, 0, 3, 5, 3]
+
+Pattern: Prefix sum
 """
 
 def updateArrayOptimised(length: int, updates: list[list[int]]) -> list:
