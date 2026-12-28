@@ -26,8 +26,8 @@ Solution:
 
 length = 5
 arr = [0, 0, 0, 0, 0]
-update1 -> arr = [0, 2, 2, 2, 0]
-update2 -> arr = [0, 2, 5, 5, 3]
+update1 ([1,3,2]) -> arr = [0, 2, 2, 2, 0]
+update2 ([2,4,3]) -> arr = [0, 2, 5, 5, 3]
 update3 -> arr = [-2, 0, 3, 5, 3] -> final arr state
 
 1. create a zero-filled array of the given length
@@ -48,3 +48,74 @@ def updateArray(length: int, updates: list[list[int]]) -> list:
     return arr
 
 # Time complexity: O(mn)
+
+"""
+Optimisation:
+
+length = 5
+
+1. create a zero-filled array of length `length + 1`
+2. record what happens at the boundary of index changes;
+add the change to the beginning and subtract it at the end + 1.
+3. take a prefix sum of the final array after applying all updates
+4. return the array
+
+arr = [0, 0, 0, 0, 0, 0]
+update1: [1,3,2] -> [0, 2, 0, 0, -2, 0]
+update2: [2,4,3] -> [0, 2, 3, 0, -2, -3]
+update3: [0,2,-2] -> [-2, 2, 3, 2, -2, -3]
+prefix sum = [-2, 0, 3, 5, 3, 0]
+arr = prefix[:5] -> [-2, 0, 3, 5, 3]
+"""
+
+def updateArrayOptimised(length: int, updates: list[list[int]]) -> list:
+    arr = [0] * (length + 1)
+
+    for x in updates:
+        start_index, end_index, update = x
+
+        arr[start_index] += update
+        arr[end_index + 1] -= update
+
+    prefix = 0
+    for i in range(len(arr)):
+        prefix += arr[i]
+        arr[i] = prefix
+
+    return arr[:length]
+
+# Time complexity: O(m + n)
+
+
+
+
+
+"""Tests"""
+import unittest
+
+class TestUpdateArray(unittest.TestCase):
+    def test_overlapping_updates(self):
+        expected = [-2, 0, 3, 5, 3]
+        updates = [[1,3,2], [2,4,3], [0,2,-2]]
+
+        self.assertEqual(updateArray(5, updates), expected)
+        self.assertEqual(updateArrayOptimised(5, updates), expected)
+
+    def test_no_updates(self):
+        self.assertEqual(updateArray(4, []), [0,0,0,0])
+        self.assertEqual(updateArrayOptimised(4, []), [0,0,0,0])
+
+    def test_single_element_array(self):
+        self.assertEqual(updateArray(1, [[0,0,7]]), [7])
+        self.assertEqual(updateArrayOptimised(1, [[0,0,7]]), [7])
+
+    def test_entire_array_update(self):
+        expected = [-2,-2,-2,-2]
+        updates = [[0,3,-2]]
+
+        self.assertEqual(updateArray(4, updates), expected)
+        self.assertEqual(updateArrayOptimised(4, updates), expected)
+
+
+if __name__ == '__main__':
+    unittest.main()
