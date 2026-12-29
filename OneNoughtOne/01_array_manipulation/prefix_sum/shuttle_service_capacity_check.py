@@ -13,9 +13,8 @@ bookings[i] = [passengers, pickupStop, dropoffStop] represents a booking request
     • pickupStop: The stop number where these passengers will board the shuttle.
     • dropoffStop: The stop number where these passengers will exit the shuttle.
 
-All stop locations are represented as non-negative integers i
-ndicating their position along the route. Passengers board at the pickup stop 
-and exit at the dropoff stop. Crucially, passengers who exit 
+All stop locations are represented as non-negative integers indicating their position along the route. 
+Passengers board at the pickup stop and exit at the dropoff stop. Crucially, passengers who exit 
 at a given stop do so before new passengers board at the same stop.
 
 Return true if all bookings can be fulfilled without exceeding 
@@ -32,4 +31,44 @@ Output: true
 Example 3:
 Input: bookings = [[3,2,7]], maxCapacity = 5
 Output: true
+"""
+
+"""
+Solution:
+
+bookings = [[2,1,5],[3,3,7]], maxCapacity = 4
+output = false
+
+- store what happens at each route
+    - +passengers at pickup
+    - -passengers at dropoff
+- compute the running sum of recorded passangers at each stop
+- return false whenever we encounter a customer count above the maxCapacity
+"""
+
+def isBookingsFulfilled(bookings: list[list[int]], max_capacity: int) -> bool:
+    events = {}
+
+    for booking in bookings:
+        passengers, pickup, dropoff = booking
+
+        events[pickup] = events.get(pickup, 0) + passengers
+        events[dropoff] = events.get(dropoff, 0) - passengers
+
+    events_arr = sorted(events.items()) # [(stop, passengers)]
+
+    prefix = 0
+
+    for i in range(len(events_arr)):
+        prefix += events_arr[i][1]
+
+        if prefix > max_capacity:
+            return False
+
+    return True
+
+"""
+time complexity: O(n + k logk) 
+    - where n is the number of bookings, k is the number of unique stops
+space complexity: O(k) where k is the number of unique stops
 """
