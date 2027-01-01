@@ -52,22 +52,22 @@ rot = [0,0,0]
 """
 
 def rotateString(s: str, rotations: list[int]) -> str:
-    rot = [0] * len(rotations)
+    running_sum = [0] * len(rotations)
     prefix = 0
 
     for i in range(len(rotations) - 1, -1, -1):
         prefix += rotations[i]
-        rot[i] = prefix
+        running_sum[i] = prefix
 
-    arr = [ord(x) for x in s]
+    s_ascii = [ord(i) for i in s]
 
-    for i in range(len(arr)):
+    for i in range(len(s_ascii)):
         # new_position = (current_position + rotation) % 26
         # new_char_code = 97 + (new_position)
-        position = (arr[i] - ord('a') + rot[i]) % 26
-        arr[i] = ord('a') + position
+        position = (s_ascii[i] - ord('a') + running_sum[i]) % 26
+        s_ascii[i] = ord('a') + position
 
-    return "".join(chr(x) for x in arr)
+    return "".join(chr(i) for i in s_ascii)
 
 """
 Time complexity: O(n) -> the string and rotations array have the same length
@@ -76,14 +76,14 @@ Space complexity: O(n) extra space
 
 def rotateStringOptimised(s: str, rotations: list[int]) -> str:
     prefix = 0
-    arr = [ord(x) for x in s]
+    s_ascii = [ord(i) for i in s]
 
     for i in range(len(rotations) - 1, -1, -1):
         prefix += rotations[i]
 
-        position = (arr[i] - ord('a') + prefix) % 26
-        arr[i] = ord('a') + position
+        position = (s_ascii[i] - ord('a') + prefix) % 26
+        s_ascii[i] = ord('a') + position
 
-    return "".join(chr(x) for x in arr)
+    return "".join(chr(i) for i in s_ascii)
 
 print(rotateStringOptimised("abc", [3,5,9]))
