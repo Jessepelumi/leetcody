@@ -37,15 +37,15 @@ update3 -> arr = [-2, 0, 3, 5, 3] -> final arr state
 """
 
 def updateArray(length: int, updates: list[list[int]]) -> list:
-    arr = [0] * length
+    initial_arr = [0] * length
 
-    for x in updates:
-        start_index, end_index, update = x
+    for update in updates:
+        start, end, increment = update
 
-        for i in range(start_index, end_index + 1):
-            arr[i] += update
+        for i in range(start, end + 1):
+            initial_arr[i] += increment
 
-    return arr
+    return initial_arr
 
 # Time complexity: O(mn)
 
@@ -71,20 +71,20 @@ Pattern: Prefix sum
 """
 
 def updateArrayOptimised(length: int, updates: list[list[int]]) -> list:
-    arr = [0] * (length + 1)
+    initial_arr = [0] * (length + 1)
 
-    for x in updates:
-        start_index, end_index, update = x
+    for update in updates:
+        start, end, increment = update
 
-        arr[start_index] += update
-        arr[end_index + 1] -= update
+        initial_arr[start] += increment
+        initial_arr[end + 1] -= increment
 
     prefix = 0
-    for i in range(len(arr)):
-        prefix += arr[i]
-        arr[i] = prefix
+    for i in range(len(initial_arr)):
+        prefix += initial_arr[i]
+        initial_arr[i] = prefix
 
-    return arr[:length]
+    return initial_arr[:length]
 
 # Time complexity: O(m + n)
 
